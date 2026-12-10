@@ -25,12 +25,9 @@ bullet point만 적어 두었다가 AI와 함께 `posts/`의 정식 원고로 �
 
 ## 블로그에 반영
 
-이 저장소의 `posts/*.md`를 `youngwon-tech-blog/src/content/posts/`에 동기화한 뒤
-블로그 저장소에서 다음 명령으로 검증합니다.
-
-```sh
-npm run build
-```
+블로그 앱은 이 저장소의 `main` 브랜치를 live loader로 읽습니다.
+별도 소스 동기화나 앱 재배포 없이 발행 원고가 반영되며, 공개 미디어 URL은
+아래의 검증된 OCI 자동 발행 절차를 따릅니다.
 
 ### 공개 정적 미디어 자동 발행
 

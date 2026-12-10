@@ -113,6 +113,30 @@ async function credentials() {
   } catch { throw Error('Invalid or absent production OCI WIF configuration'); }
   const assertion = await subjectToken();
   if (typeof assertion !== 'string' || !assertion) throw Error('OIDC assertion unavailable');
+  // Diagnostic booleans only: never print JWTs, claim values or credentials.
+  // The IAM service, not this unverified decode, enforces trust.
+  try {
+    const claims = JSON.parse(Buffer.from(assertion.split('.')[1], 'base64url').toString());
+    const project = process.env.VERCEL_PROJECT_NAME;
+    const checks = process.env.VERCEL === '1' ? {
+      issuer: claims.iss === 'https://oidc.vercel.com/yw7148s-projects',
+      audience: claims.aud === 'https://vercel.com/yw7148s-projects',
+      owner: claims.owner === 'yw7148s-projects',
+      project: claims.project === project,
+      environment: claims.environment === 'production',
+      subject: claims.sub === 'owner:yw7148s-projects:project:' + project + ':environment:production',
+      deployment: claims.deployment_id === process.env.VERCEL_DEPLOYMENT_ID,
+    } : {
+      issuer: claims.iss === 'https://token.actions.githubusercontent.com',
+      audience: claims.aud === 'urn:youngwon:assets-upload:blog-content',
+      repository: claims.repository === 'yw7148/blog.youngwon.me-content',
+      workflow: claims.workflow_ref === 'yw7148/blog.youngwon.me-content/.github/workflows/static-assets.yml@refs/heads/main',
+      environment: claims.environment === 'production',
+      ref: claims.ref === 'refs/heads/main',
+      event: claims.event_name === 'push',
+    };
+    console.log('OCI workload claim matches: ' + JSON.stringify(checks));
+  } catch { throw Error('Cannot inspect OIDC assertion structure'); }
   const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 3072 });
   const body = new URLSearchParams({
     grant_type: 'urn:ietf:params:oauth:grant-type:token-exchange',
@@ -123,7 +147,7 @@ async function credentials() {
     // without PEM delimiters or line breaks.
     public_key: publicKey.export({ type: 'spki', format: 'der' }).toString('base64'),
     res_type: config.resourceType,
-    rpst_exp: '20',
+    rpst_exp: '60',
   });
   const response = await fetch(wifEndpoint, {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(30000),

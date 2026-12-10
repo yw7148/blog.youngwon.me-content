@@ -113,13 +113,15 @@ async function credentials() {
   } catch { throw Error('Invalid or absent production OCI WIF configuration'); }
   const assertion = await subjectToken();
   if (typeof assertion !== 'string' || !assertion) throw Error('OIDC assertion unavailable');
-  const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const { publicKey, privateKey } = generateKeyPairSync('rsa', { modulusLength: 3072 });
   const body = new URLSearchParams({
     grant_type: 'urn:ietf:params:oauth:grant-type:token-exchange',
     requested_token_type: 'urn:oci:token-type:oci-rpst',
     subject_token_type: 'jwt',
     subject_token: assertion,
-    public_key: publicKey.export({ type: 'spki', format: 'pem' }),
+    // OCI SDK's workload federation client uses DER SPKI, base64 encoded,
+    // without PEM delimiters or line breaks.
+    public_key: publicKey.export({ type: 'spki', format: 'der' }).toString('base64'),
     res_type: config.resourceType,
     rpst_exp: '20',
   });
@@ -133,11 +135,17 @@ async function credentials() {
   });
   if (!response.ok) {
     let category = 'unknown';
+    let detail = 'unclassified';
     try {
-      const {error} = await response.json();
+      const {error, error_description} = await response.json();
       if (typeof error === 'string' && /^[a-z_]{1,48}$/.test(error)) category = error;
+      if (typeof error_description === 'string') {
+        // Log only known diagnostic categories, never arbitrary response text.
+        const kinds = ['public key', 'signature', 'assertion', 'audience', 'issuer', 'claim', 'subject', 'resource type', 'trust', 'client', 'expiration', 'grant', 'token'];
+        detail = kinds.filter(kind => error_description.toLowerCase().includes(kind)).join(',') || 'unclassified';
+      }
     } catch { /* never log the token exchange response */ }
-    throw Error('OCI WIF token exchange failed: ' + response.status + ' ' + category);
+    throw Error('OCI WIF token exchange failed: ' + response.status + ' ' + category + ' [' + detail + ']');
   }
   const { token } = await response.json();
   if (typeof token !== 'string' || !/^[a-zA-Z0-9._-]+$/.test(token)) throw Error('Invalid OCI WIF response token');

@@ -10,7 +10,7 @@ tags:
   - Ranking
 ---
 
-![점수가 계속 바뀌는 랭킹 화면 옆에서 점수 갱신과 순위 조회 요청이 DB에 몰려 대기하는 모습](https://assets.youngwon.me/blog/realtime-ranking-hero.93ecba178fff7fd9f916ced8bdb431dacc3f888ae3270ef2210f4ebfc0d60b0d.png)
+![점수가 계속 바뀌는 랭킹 화면 옆에서 점수 갱신과 순위 조회 요청이 DB에 몰려 대기하는 모습](https://assets.youngwon.me/releases/blog-content/65b376bf06d0819a8aac9d363318d3dfcef5462a/images/realtime-ranking-hero.png)
 
 `System Design` `Database Index` `Snapshot` `Score Bucketing` `Eventual Consistency`
 
@@ -134,7 +134,7 @@ DB의 일을 줄이는 가장 쉬운 방법은 일정 주기마다 랭킹을 계
 
 스냅샷은 DB의 별도 테이블에 둘 수도 있고, 조회량이 많다면 캐시나 정렬된 자료구조에 둘 수도 있다. 저장소보다 중요한 것은 실시간으로 갱신되는 원본 점수와 읽기 전용에 가까운 랭킹 스냅샷의 책임을 분리하는 것이다.
 
-![랭킹 스냅샷과 사용자의 최신 점수를 결합해 개인화된 주변 랭킹을 만드는 흐름](https://assets.youngwon.me/blog/realtime-ranking-flow.1b6c4c296bd0d2c59ea2a3381cc281cc3e412516fd6b863f4c96bd6e7ff357a2.svg)
+![랭킹 스냅샷과 사용자의 최신 점수를 결합해 개인화된 주변 랭킹을 만드는 흐름](https://assets.youngwon.me/releases/blog-content/65b376bf06d0819a8aac9d363318d3dfcef5462a/images/realtime-ranking-flow.svg)
 
 ## 결정해야 할 세부 규칙
 

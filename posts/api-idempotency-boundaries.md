@@ -9,7 +9,7 @@ tags:
   - Idempotency
 ---
 
-![같은 userId와 contentId로 POST /learning/completions를 두 번 호출해도 재시도라면 학습 기록 1개, 실제 재학습이라면 2개가 필요해 요청만으로는 구분할 수 없는 상황](https://assets.youngwon.me/blog/api-idempotency-boundaries-hero.bfd552e57dd32b966feae9a1371e42421028cd411547466c8ad46d358082ee21.png)
+![같은 userId와 contentId로 POST /learning/completions를 두 번 호출해도 재시도라면 학습 기록 1개, 실제 재학습이라면 2개가 필요해 요청만으로는 구분할 수 없는 상황](https://assets.youngwon.me/releases/blog-content/65b376bf06d0819a8aac9d363318d3dfcef5462a/images/api-idempotency-boundaries-hero.png)
 
 `Idempotency` `State Transition` `Operation ID` `Optimistic Locking` `Domain Invariant`
 
@@ -60,7 +60,7 @@ POST /content-interactions
 
 서버는 처음 보는 `operationId`라면 `ContentInteraction`을 생성하고 `interactionId`를 반환한다. 이미 처리한 `operationId`라면 새로 만들지 않고 이전에 생성한 `interactionId`를 반환한다.
 
-![같은 operationId의 재시도는 하나의 interactionId로 수렴하고 새 학습은 별도 interactionId를 만드는 흐름](https://assets.youngwon.me/blog/api-idempotency-identity-flow.9d800e71cf234021d620c3f9c49180aef1c45f1f59beb7b38e6d382c07062414.svg)
+![같은 operationId의 재시도는 하나의 interactionId로 수렴하고 새 학습은 별도 interactionId를 만드는 흐름](https://assets.youngwon.me/releases/blog-content/65b376bf06d0819a8aac9d363318d3dfcef5462a/images/api-idempotency-identity-flow.svg)
 
 여기서 두 ID의 역할은 다르다.
 
@@ -147,7 +147,7 @@ WHERE id = :interactionId
 
 상태 변경 뒤 프로세스가 중단되면 완료 이벤트가 기록되지 않을 수 있다. 반대로 이벤트를 먼저 발행하면 이벤트는 전달됐지만 상태 전이가 실패할 수 있다. 따라서 실제 전이를 일으킨 트랜잭션 안에서 후속 작업의 실행 의도도 함께 기록해야 한다.
 
-![완료 상태 전이와 outbox 기록을 하나의 트랜잭션에 두고 소비자가 부수 효과를 한 번만 적용하는 흐름](https://assets.youngwon.me/blog/api-idempotency-effect-boundary.f10ce36c223e6a1520333b840b39ca22441134c8a8c213619e796ddbe196ca27.svg)
+![완료 상태 전이와 outbox 기록을 하나의 트랜잭션에 두고 소비자가 부수 효과를 한 번만 적용하는 흐름](https://assets.youngwon.me/releases/blog-content/65b376bf06d0819a8aac9d363318d3dfcef5462a/images/api-idempotency-effect-boundary.svg)
 
 트랜잭셔널 outbox나 `interactionId + effectType`에 유일성을 둔 effect 기록은 이를 구현하는 선택지다. 어떤 방식을 쓰든 핵심 조건은 다음 두 가지다.
 

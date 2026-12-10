@@ -10,7 +10,7 @@ tags:
   - Migration
 ---
 
-![과거 skill 기반 학습 리포트를 새 점수 화면으로 전환하고, 같은 형식의 과거·현재 리포트에서 당시 없던 지표는 빈칸으로 보존하는 모습](https://assets.youngwon.me/blog/toefl-recommendation-v2-hero-refined.a8df0d84df263682b32130fe2d39b56ed1b900f08f9bdedb7a4a4f2433c3a9a0.png)
+![과거 skill 기반 학습 리포트를 새 점수 화면으로 전환하고, 같은 형식의 과거·현재 리포트에서 당시 없던 지표는 빈칸으로 보존하는 모습](https://assets.youngwon.me/releases/blog-content/65b376bf06d0819a8aac9d363318d3dfcef5462a/images/toefl-recommendation-v2-hero-refined.png)
 
 `API Evolution` `Backward Compatibility` `Snapshot` `Sealed Type` `Data Migration`
 
@@ -34,7 +34,7 @@ Santa TOEFL의 추천학습을 전환하면서 가장 고민했던 것은 과거
 
 점수 해석을 담당하는 추천 서버에 변환 API를 두었다. LearningHub는 과거 skill 결과를 이 API로 변환하고, 이미 점수가 있는 v2 추천은 그대로 사용했다.
 
-![과거 추천은 skill 결과를 변환하고 v2 추천은 저장된 점수를 사용해 공통 리포트 형태로 제공하는 흐름](https://assets.youngwon.me/blog/toefl-recommendation-report-conversion.6641a8b93f7ff0fb2704dfe8960d0169fe25a335a87870205af6edd6d7ebee6b.svg)
+![과거 추천은 skill 결과를 변환하고 v2 추천은 저장된 점수를 사용해 공통 리포트 형태로 제공하는 흐름](https://assets.youngwon.me/releases/blog-content/65b376bf06d0819a8aac9d363318d3dfcef5462a/images/toefl-recommendation-report-conversion.svg)
 
 과거에 없던 권장 학습량과 추천 지표는 `null`로 남겼다. 현재 설정으로 채우면 그때도 같은 추천을 했던 것처럼 보이기 때문이다. **리포트 형태를 통합해도, 과거에 없던 정보까지 채우지는 않았다.**
 

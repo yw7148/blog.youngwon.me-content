@@ -11,7 +11,7 @@ tags:
   - Data Integrity
 ---
 
-![흩어진 과거 결제 기록을 정합성 보정과 구독 이벤트 처리로 연결하고 오류를 줄여 안정적인 결제 시스템으로 발전시키는 여정](https://raw.githubusercontent.com/yw7148/blog.youngwon.me-content/main/images/payment-migration-hero-clean.png)
+![흩어진 과거 결제 기록을 정합성 보정과 구독 이벤트 처리로 연결하고 오류를 줄여 안정적인 결제 시스템으로 발전시키는 여정](https://assets.youngwon.me/blog/payment-migration-hero-clean.5aac0cde152dfba89357a54fc62a9b1773e601f6928bddebd418c8a6910db686.png)
 
 `Data Migration` `Subscription Lifecycle` `Idempotency Key` `Reconciliation` `Observability`
 

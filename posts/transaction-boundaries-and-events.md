@@ -10,7 +10,7 @@ tags:
   - Event-Driven Architecture
 ---
 
-![Transaction A의 주문 연결 전에 REQUIRES_NEW로 분리된 Transaction B에서 SubscriptionCreatedEvent를 발행하고 BEFORE_COMMIT 리스너가 주문을 조회해 null을 받는 흐름](https://raw.githubusercontent.com/yw7148/blog.youngwon.me-content/main/images/transaction-boundaries-hero.png)
+![Transaction A의 주문 연결 전에 REQUIRES_NEW로 분리된 Transaction B에서 SubscriptionCreatedEvent를 발행하고 BEFORE_COMMIT 리스너가 주문을 조회해 null을 받는 흐름](https://assets.youngwon.me/blog/transaction-boundaries-hero.c66eccf0f69a1e7c2157ee10f908aff6f8f7d5a38e6176283f9154b91c8b4d9d.png)
 
 `Spring Transaction` `REQUIRES_NEW` `TransactionalEventListener` `Data Visibility` `Domain Event`
 

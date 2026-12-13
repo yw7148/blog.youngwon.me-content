@@ -31,9 +31,9 @@ bullet point만 적어 두었다가 AI와 함께 `posts/`의 정식 원고로 �
 
 ### 공개 정적 미디어 자동 발행
 
-게시물에 사용할 이미지/다운로드는 `images/` 아래에 두고 발행 원고에서
+게시물에 사용할 원본 이미지는 `images/` 아래에 두고 발행 원고에서
 `https://raw.githubusercontent.com/yw7148/blog.youngwon.me-content/main/images/<filename>`을 직접 링크합니다.
 `main`에 병합하면 production GitHub Actions가 발행 원고에 실제 참조된 미디어만
-`https://assets.youngwon.me/releases/blog-content/<commit>/images/<filename>`로 업로드하고, 전체 SHA-256·크기·MIME·캐시·CORS 검증을 모두 통과한 뒤 URL 변경만 별도 봇 커밋으로 반영합니다. 초안/ideas/외부 링크/소스 코드는 미러링하지 않습니다.
+`https://assets.youngwon.me/releases/blog-content/<sha256>/images/<filename>`로 발행합니다. 동일한 원본의 기존 CDN 키가 있으면 다시 사용합니다. 원본과 CDN 응답의 바이트·MIME·캐시·CORS를 검증한 뒤 URL 변경만 별도 봇 커밋으로 반영합니다. 발행 대상은 게시글에 참조된 이미지입니다.
 
-이전 OCI URL은 불변이며 원본 파일과 GitHub URL도 유지합니다. 미디어를 수정하면 기존 CDN URL 대신 원본 raw URL로 다시 참조해야 새 미디어가 발행됩니다. PR에서는 검사만 수행하고 업로드 자격은 production environment의 main push job만 사용합니다.
+이전 OCI URL은 불변이며 원본 파일과 GitHub URL도 유지합니다. 이미지를 수정하면 기존 CDN URL 대신 원본 raw URL로 다시 참조해야 새 이미지가 발행됩니다. PR에서는 검사만 수행하고 업로드 자격은 production environment의 main push job만 사용합니다.

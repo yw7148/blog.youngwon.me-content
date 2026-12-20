@@ -11,7 +11,7 @@ tags:
   - k6
 ---
 
-![대기열의 게이트를 통과한 사용자 한 명이 서버에 여러 요청을 보내는 모습](https://raw.githubusercontent.com/yw7148/blog.youngwon.me-content/main/images/concert-queue-admission-hero.png)
+![대기열의 게이트를 통과한 사용자 한 명이 서버에 여러 요청을 보내는 모습](https://assets.youngwon.me/releases/blog-content/2d92d7333ad33cc659972d97458f493daa50d5710173f2c003c05e66052ffe71/images/concert-queue-admission-hero.png)
 
 항해 플러스 백엔드 과정에서 팀 과제로 콘서트 예매 시스템을 구현했다. 요구사항 중 하나는 대기열을 두고 예매를 시작할 수 있는 인원을 조절하는 것이었다.
 
